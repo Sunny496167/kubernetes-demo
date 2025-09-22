@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-kubernetes-api-service
+  labels:
+    app: devops-kubernetes-api
+spec:
+  selector:
+    app: devops-kubernetes-api
+  ports:
+    - protocol: TCP
+      port: 3000 #service port
+      targetPort: 3000 #container port
+  type: NodePort #change to LoadBalancer if using cloud provider
